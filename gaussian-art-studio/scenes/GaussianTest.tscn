@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cv687bm150dfc"]
+
+[ext_resource type="Script" uid="uid://chq0dqc1o6hwb" path="res://scripts/gaussian_test.gd" id="1_r1qd3"]
+
+[node name="GaussianTest" type="Node" unique_id=662844580]
+script = ExtResource("1_r1qd3")

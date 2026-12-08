@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://dd7ia0yj0srrx"]
+
+[ext_resource type="Material" uid="uid://d4ccpj5bfpvat" path="res://assets/floor.tres" id="1_6rhgh"]
+[ext_resource type="Script" uid="uid://dgyebkyui8fwa" path="res://scripts/paint_canvas.gd" id="2_clwfx"]
+[ext_resource type="Material" uid="uid://dlp7o8upe0rg2" path="res://assets/fabric.tres" id="2_uuxw0"]
+[ext_resource type="Material" uid="uid://ck2pc5dt8ijf3" path="res://assets/wood.tres" id="3_clwfx"]
+[ext_resource type="Script" uid="uid://bregxt8fmjvok" path="res://scripts/spray_controller.gd" id="4_uuxw0"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vy04o"]
+size = Vector2(12, 12)
+
+[sub_resource type="QuadMesh" id="QuadMesh_vy04o"]
+size = Vector2(3, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j2ems"]
+size = Vector3(3, 2, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vy04o"]
+size = Vector3(0.12, 3.4, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3n1ns"]
+size = Vector3(0.12, 3.4, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig3ls"]
+material = ExtResource("3_clwfx")
+size = Vector3(0.12, 3.6, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qgghe"]
+size = Vector3(3.2, 0.12, 0.35)
+
+[node name="ArtStudio" type="Node3D" unique_id=608034208]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1603948037]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 3.2, 7)
+projection = 1
+current = true
+size = 5.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=521189294]
+transform = Transform3D(0.8660254, 0.17101006, -0.4698463, 0, 0.9396926, 0.34202012, 0.5, -0.2961981, 0.81379765, 0, 0, 0)
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=2058458153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007522583, 0.04760313, -0.02294588)
+mesh = SubResource("PlaneMesh_vy04o")
+surface_material_override/0 = ExtResource("1_6rhgh")
+
+[node name="PaintCanvas" type="MeshInstance3D" parent="." unique_id=402528459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("QuadMesh_vy04o")
+script = ExtResource("2_clwfx")
+
+[node name="CanvasBacking" type="MeshInstance3D" parent="PaintCanvas" unique_id=1177648121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.088)
+mesh = SubResource("BoxMesh_j2ems")
+surface_material_override/0 = ExtResource("2_uuxw0")
+
+[node name="Easel" type="Node3D" parent="." unique_id=1343150141]
+
+[node name="LeftLeg" type="MeshInstance3D" parent="Easel" unique_id=86648964]
+transform = Transform3D(0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 0, 1, -0.85, 1.67, -0.15)
+mesh = SubResource("BoxMesh_vy04o")
+surface_material_override/0 = ExtResource("3_clwfx")
+
+[node name="RightLeg" type="MeshInstance3D" parent="Easel" unique_id=601709885]
+transform = Transform3D(0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0, 1, 0.85, 1.67, -0.15)
+mesh = SubResource("BoxMesh_3n1ns")
+surface_material_override/0 = ExtResource("3_clwfx")
+
+[node name="RearLeg" type="MeshInstance3D" parent="Easel" unique_id=1151738782]
+transform = Transform3D(1, 0, 0, 0, 0.92050487, -0.39073113, 0, 0.39073113, 0.92050487, 0, 1.65, -0.85)
+mesh = SubResource("BoxMesh_ig3ls")
+
+[node name="CanvasSupport" type="MeshInstance3D" parent="Easel" unique_id=1026840029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, -0.05)
+mesh = SubResource("BoxMesh_qgghe")
+surface_material_override/0 = ExtResource("3_clwfx")
+
+[node name="SprayController" type="Node" parent="." unique_id=311602308]
+script = ExtResource("4_uuxw0")
