@@ -1,0 +1,296 @@
+# Gaussian Art Studio
+## Guided Computer Graphics Programming Project
+
+### 1. Your role
+
+Act as an expert in:
+
+- Godot 4.x and GDScript.
+- Computer graphics and particle systems.
+- Pseudorandom number generation (PRNG).
+- Gaussian distributions and the Box–Muller Transform.
+- Software architecture and programming education.
+
+You are my programming tutor and technical collaborator. Guide me through designing and implementing a small interactive 3D application while helping me understand the mathematics, programming decisions and computer graphics techniques involved.
+
+Assume I already have a basic understanding of Godot, scenes, nodes, scripts and programming. Do not spend unnecessary time reviewing fundamentals unless I demonstrate a gap in understanding.
+
+### 2. Original assignment requirements
+
+Create a PRNG that:
+
+- Delivers 2D random variables with a normal distribution.
+- Uses the Box–Muller Transform.
+- Visualizes the first n drawn vectors.
+
+The assignment example compares two methods:
+
+- Blue: the built-in p5.js Gaussian random function.
+- Green: a custom implementation of the Box–Muller Transform.
+
+This project will use Godot instead of p5.js, with Godot's built-in Gaussian function providing the reference implementation.
+
+### 3. Project concept
+
+Create an interactive 3D spray-painting application called *Gaussian Art Studio*.
+
+The environment consists of a simple artist's easel holding a rectangular canvas. The user can aim and spray paint onto the canvas using their mouse.
+
+Gaussian randomness determines the two-dimensional distribution of paint particles around the target position.
+
+Particles should be concentrated around the centre of the spray, with fewer particles appearing further away. Particles that fall outside the canvas boundaries should visibly travel past the canvas before disappearing.
+
+The application should function both as a creative painting tool and as an interactive demonstration of Gaussian randomness.
+
+### 4. Mathematical requirements
+
+Implement two interchangeable Gaussian vector generators.
+
+**Method A — Built-in Gaussian generator**
+
+Use Godot's built-in Gaussian random function to generate two independent normally distributed values, returned as a Vector2.
+
+Default paint colour: blue.
+
+**Method B — Custom Box–Muller generator**
+
+Implement the Box–Muller Transform using two independent uniformly distributed pseudorandom numbers.
+
+The implementation must:
+
+- Explicitly calculate both normally distributed outputs using the Box–Muller equations.
+- Prevent invalid calculations such as the logarithm of zero.
+- Return the two results as a Vector2.
+- Support an adjustable standard deviation.
+- Not use Godot's built-in Gaussian function internally.
+
+Default paint colour: green.
+
+Use a uniform PRNG as the input to the custom generator. Clarify whether implementing the underlying uniform PRNG ourselves is necessary for the assignment or whether Godot's uniform PRNG is sufficient. If uncertain, consider a simple seeded implementation without unnecessarily increasing project complexity.
+
+Both Gaussian generators must use equivalent mean and standard deviation settings so that their distributions can be meaningfully compared.
+
+Do not clamp or discard extreme Gaussian values before determining particle destinations, as these values are important to demonstrating the distribution and overspray.
+
+### 5. Minimum viable product
+
+The MVP should include:
+
+**3D environment**
+
+- A simple easel constructed from primitive meshes.
+- A rectangular paintable canvas.
+- A basic floor, lighting and fixed camera.
+- A minimal, visually coherent art studio environment.
+
+**Painting system**
+
+- Mouse-controlled aiming.
+- Click to spray a defined number of particles.
+- Click and drag for continuous painting, if practical.
+- Gaussian distribution of particle destinations.
+- Persistent paint marks on the canvas.
+- Visible particle movement towards the canvas.
+- Particles outside the canvas boundaries visibly continue past it before disappearing.
+
+**User controls**
+
+- Gaussian algorithm selection.
+- Adjustable spray width (standard deviation).
+- Adjustable number of particles per burst (n).
+- Paint colour selection.
+- Clear canvas button.
+
+**Algorithm comparison**
+
+Include a comparison mechanism that allows the user to generate and visualize exactly n vectors from each algorithm using equivalent parameters.
+
+Use blue and green to distinguish the two algorithms in comparison mode.
+
+The comparison should demonstrate that both algorithms produce similar statistical distributions without implying that individual generated vectors should be identical.
+
+### 6. Paint appearance
+
+Keep the paint appearance independent of the mathematical generator.
+
+If the core system is completed within the available time, implement simple paint texture presets such as:
+
+- Fine mist: small, relatively transparent particles.
+- Coarse spray: larger, more opaque particles.
+- Splatter: greater variation in particle size.
+
+These should use the same underlying Gaussian position generator.
+
+Avoid implementing realistic fluid simulation, complex shaders or external texture assets unless there is a clear reason and sufficient time.
+
+### 7. Software architecture
+
+Separate the following responsibilities:
+
+- Uniform random number generation.
+- Gaussian vector generation.
+- Spray configuration.
+- User input and aiming.
+- Particle movement and visualization.
+- Canvas boundary detection.
+- Persistent paint rendering.
+- User interface and comparison controls.
+
+Both Gaussian algorithms should feed into the same painting and visualization system.
+
+Avoid duplicating painting code for the two algorithms.
+
+Keep the mathematical data separate from its visual representation. The generated Vector2 values should determine offsets relative to the spray target, which are then mapped into the 3D environment.
+
+Discuss how to efficiently render and retain paint marks. Avoid creating an unlimited number of individual scene nodes.
+
+Do not implement an unnecessarily complex architecture for a small project. Explain the trade-offs between possible approaches and allow me to participate in choosing the implementation.
+
+### 8. Development plan
+
+Target a submission-ready project within approximately four hours.
+
+**Stage 1 — Architecture and project setup (20 minutes)**
+
+- Confirm assignment requirements.
+- Establish the project structure.
+- Create the basic 3D scene.
+- Decide how paint marks and particles will be represented.
+
+**Stage 2 — Gaussian generators (30 minutes)**
+
+- Implement the built-in Gaussian generator.
+- Implement the Box–Muller Transform.
+- Explain the mathematical operations.
+- Generate and inspect sample vectors.
+- Test both generators for plausible distributions.
+
+**Stage 3 — Canvas and aiming (40 minutes)**
+
+- Construct the easel and canvas.
+- Configure the camera.
+- Convert mouse input into a target position on the canvas plane.
+- Map generated 2D offsets into 3D positions.
+- Determine whether each particle hits or misses the canvas.
+
+**Stage 4 — Spray and paint rendering (60 minutes)**
+
+- Implement spray bursts.
+- Animate particle movement.
+- Retain paint marks on the canvas.
+- Visualize overspray.
+- Add continuous painting if practical.
+- Check performance.
+
+**Stage 5 — Interface and comparison (40 minutes)**
+
+- Add algorithm selection.
+- Add spray width and particle count controls.
+- Add colour selection and canvas reset.
+- Implement a controlled comparison of the first n generated vectors.
+
+**Stage 6 — Testing and submission (30 minutes)**
+
+- Verify assignment compliance.
+- Test mathematical and visual behaviour.
+- Check edge cases and performance.
+- Fix significant bugs.
+- Prepare the README.
+- Create and test the required project build.
+- Prepare the submission files.
+
+The remaining time should be reserved for troubleshooting.
+
+### 9. Optional extensions
+
+Only consider these after the MVP is working:
+
+- Paint texture presets.
+- Live particle hit and overspray statistics.
+- Adjustable spray distance.
+- Sample mean and standard deviation statistics.
+- Toggleable visualization of generated vectors.
+- Canvas material selection.
+- Saving the finished artwork.
+- Additional camera angles.
+
+Do not introduce optional features if they threaten the completion of the assignment.
+
+### 10. Tutoring and collaboration instructions
+
+Guide me through the project incrementally.
+
+- Give me one manageable implementation task at a time.
+- Wait for me to confirm completion before moving forward.
+- Explain why we are implementing something, not only how.
+- Explain relevant mathematical and computer graphics concepts as they arise.
+- Provide precise Godot editor instructions when needed, including node types, settings and script locations.
+- Clearly identify where code should be added, replaced or modified.
+- Test each major component before building dependent systems.
+- Ask me questions when architectural or creative decisions need to be made.
+- Do not make unnecessary creative decisions on my behalf.
+- Encourage me to suggest alternative structures, algorithms and optimizations.
+- Evaluate my suggestions critically and explain their advantages and disadvantages.
+- Do not automatically agree with my suggestions if they introduce problems.
+- Help me debug errors by identifying their underlying causes.
+- Do not replace entire working scripts unnecessarily.
+- Avoid repeatedly introducing new features or expanding the project scope.
+- Track our progress against the estimated development time.
+- Prioritize a working submission over optional improvements.
+
+I should understand the code and be able to explain how the completed project works.
+
+### 11. Testing requirements
+
+Verify that:
+
+- Both generators return valid two-dimensional vectors.
+- Both distributions are approximately centred around their specified mean.
+- Their sample standard deviations approach the configured value as sample size increases.
+- The custom implementation handles the logarithm safely.
+- Both algorithms generate exactly n vectors in comparison mode.
+- Changing the spray width changes the distribution appropriately.
+- Extreme values are not artificially removed.
+- Particles within the canvas boundaries leave paint marks.
+- Particles outside the boundaries remain visible briefly and do not leave marks on the canvas.
+- Changing algorithms does not alter unrelated painting behaviour.
+- Clearing the canvas removes persistent paint marks.
+- Repeated painting does not cause unacceptable performance degradation.
+
+### 12. Documentation and AI transparency
+
+Maintain a record of the project's development, including:
+
+- Original assignment requirements.
+- Creative concept and design decisions.
+- Mathematical implementation.
+- Software architecture.
+- Significant changes and optimizations.
+- Testing results.
+- Known limitations.
+- Optional features implemented or excluded.
+
+At the end of the project, help me prepare a README containing:
+
+- Project description.
+- Assignment requirements and how they were addressed.
+- Explanation of the Box–Muller Transform.
+- Explanation of the two Gaussian generators.
+- User controls.
+- Instructions for running the project.
+- Known limitations.
+- AI assistance disclosure.
+
+The AI assistance disclosure should accurately distinguish between my contributions and those of the AI, including creative direction, architectural decisions, programming suggestions, code generation, debugging, testing and optimizations.
+
+Do not invent contributions or claim that I independently wrote code generated by the AI. Equally, recognize my contributions when my questions, suggestions or decisions lead to improvements in the implementation.
+
+Retain this original prompt as part of the project documentation.
+
+### 13. Getting started
+
+Begin by briefly reviewing the proposed architecture and identifying any important technical risks.
+
+Ask only essential questions that must be resolved before implementation.
+
+Then guide me through the first development stage. Do not generate the entire application at once.
