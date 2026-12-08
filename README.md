@@ -16,7 +16,7 @@ Users can paint on a virtual canvas, experiment with different Gaussian distribu
 
 ## Live Demo
 
-**Browser version:** [Insert GitHub Pages link]
+**Browser version:** https://iceepeng1.github.io/Gaussian-Art-Studio/ 
 
 **Development environment:** Godot 4.7, Compatibility renderer
 
