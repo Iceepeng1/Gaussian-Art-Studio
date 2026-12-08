@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dxykqmk8f6mhk"]
+
+[ext_resource type="Script" uid="uid://cmpies5njk4nq" path="res://scripts/paint_droplet.gd" id="1_r3vtq"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_vy04o"]
+radius = 0.008
+height = 0.016
+radial_segments = 8
+rings = 4
+
+[node name="PaintDroplet" type="MeshInstance3D" unique_id=1881290633]
+mesh = SubResource("SphereMesh_vy04o")
+script = ExtResource("1_r3vtq")

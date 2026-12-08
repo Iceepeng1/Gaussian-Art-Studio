@@ -30,11 +30,11 @@ func _initialize_canvas() -> void:
 	material_override = material
 
 
-func canvas_to_pixel(position: Vector2) -> Vector2i:
+func canvas_to_pixel(canvas_point: Vector2) -> Vector2i:
 	var canvas_size: Vector2 = mesh.size
 
-	var u := position.x / canvas_size.x + 0.5
-	var v := 0.5 - position.y / canvas_size.y
+	var u := canvas_point.x / canvas_size.x + 0.5
+	var v := 0.5 - canvas_point.y / canvas_size.y
 
 	return Vector2i(
 		floori(u * TEXTURE_WIDTH),
@@ -43,11 +43,11 @@ func canvas_to_pixel(position: Vector2) -> Vector2i:
 
 
 func paint_dot(
-	position: Vector2,
+	canvas_point: Vector2,
 	color: Color,
 	radius: int = 3
 ) -> void:
-	var pixel := canvas_to_pixel(position)
+	var pixel := canvas_to_pixel(canvas_point)
 	var bounds := Rect2i(0, 0, TEXTURE_WIDTH, TEXTURE_HEIGHT)
 
 	for y in range(-radius, radius + 1):
@@ -65,3 +65,15 @@ func update_texture() -> void:
 func clear_canvas() -> void:
 	paint_image.fill(Color.WHITE)
 	update_texture()
+	
+### Check if paint hits the canvas
+
+func contains_point(canvas_point: Vector2) -> bool:
+	var half_size: Vector2 = mesh.size /2.0
+	
+	return(
+		absf(canvas_point.x <= half_size.x
+		and absf(canvas_point.y) <= half_size.y
+		)
+	)
+	

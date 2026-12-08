@@ -2,10 +2,11 @@
 
 [ext_resource type="Material" uid="uid://d4ccpj5bfpvat" path="res://assets/floor.tres" id="1_6rhgh"]
 [ext_resource type="Script" uid="uid://dgyebkyui8fwa" path="res://scripts/paint_canvas.gd" id="2_clwfx"]
+[ext_resource type="Script" uid="uid://crdggsnynb1f2" path="res://scripts/floor.gd" id="2_ppsdc"]
 [ext_resource type="Material" uid="uid://dlp7o8upe0rg2" path="res://assets/fabric.tres" id="2_uuxw0"]
 [ext_resource type="Material" uid="uid://ck2pc5dt8ijf3" path="res://assets/wood.tres" id="3_clwfx"]
 [ext_resource type="Script" uid="uid://bregxt8fmjvok" path="res://scripts/spray_controller.gd" id="4_uuxw0"]
-[ext_resource type="Script" uid="uid://ujisc5aeo2ak" path="res://scenes/studio_ui.gd" id="6_egoa5"]
+[ext_resource type="Script" uid="uid://ujisc5aeo2ak" path="res://scripts/studio_ui.gd" id="6_egoa5"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_vy04o"]
 size = Vector2(12, 12)
@@ -44,6 +45,7 @@ transform = Transform3D(0.8660254, 0.17101006, -0.4698463, 0, 0.9396926, 0.34202
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007522583, 0.04760313, -0.02294588)
 mesh = SubResource("PlaneMesh_vy04o")
 surface_material_override/0 = ExtResource("1_6rhgh")
+script = ExtResource("2_ppsdc")
 
 [node name="PaintCanvas" type="MeshInstance3D" parent="." unique_id=402528459]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -121,7 +123,7 @@ value = 0.15
 layout_mode = 2
 text = "Samples: 200"
 
-[node name="SimpleSlider" type="HSlider" parent="UI/ControlPanel/Controls" unique_id=449404030]
+[node name="SampleSlider" type="HSlider" parent="UI/ControlPanel/Controls" unique_id=449404030]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 layout_mode = 2
@@ -142,3 +144,12 @@ text = "Clear"
 [node name="CompareButton" type="Button" parent="UI/ControlPanel/Controls" unique_id=498019540]
 layout_mode = 2
 text = "Compare"
+
+[node name="ComparisonLabel" type="RichTextLabel" parent="UI" unique_id=924530363]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 90.0
+grow_horizontal = 2
+mouse_filter = 2
+bbcode_enabled = true
